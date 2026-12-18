@@ -16,12 +16,15 @@ import java.util.Objects;
 public enum WindowFunction {
 
     /**
-     * Hamming window – good general-purpose choice.
+     * Hamming window – good general-purpose choice. A single sample has weight 1.0.
      * {@code w(i) = 0.54 − 0.46 · cos(2π · i / (N − 1))}
      */
     HAMMING {
         @Override
         protected double coefficient(int i, int n) {
+            if (n == 1) {
+                return 1.0;
+            }
             return 0.54 - 0.46 * Math.cos(2.0 * Math.PI * i / (n - 1));
         }
     };

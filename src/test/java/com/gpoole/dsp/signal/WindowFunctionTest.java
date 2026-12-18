@@ -27,6 +27,27 @@ class WindowFunctionTest {
     }
 
     @Test
+    void singleSampleHammingCoefficientIsOne() {
+        assertArrayEquals(new double[]{1.0}, WindowFunction.HAMMING.getCoefficients(1));
+    }
+
+    @Test
+    void applyLeavesSingleSampleUnchanged() {
+        double[] samples = {-2.5};
+        assertSame(samples, WindowFunction.HAMMING.apply(samples));
+        assertArrayEquals(new double[]{-2.5}, samples);
+    }
+
+    @Test
+    void applyCopyLeavesSingleSampleUnchanged() {
+        double[] samples = {-2.5};
+        double[] result = WindowFunction.HAMMING.applyCopy(samples);
+        assertNotSame(samples, result);
+        assertArrayEquals(new double[]{-2.5}, result);
+        assertArrayEquals(new double[]{-2.5}, samples);
+    }
+
+    @Test
     void hammingGoldenValues() {
         double[] w = WindowFunction.HAMMING.getCoefficients(8);
         double[] expected = {
